@@ -1,8 +1,8 @@
 # LAUNDRY WIND
 
-[![Best stealth game](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
-[![Owner: jembot21](https://img.shields.io/badge/owner-jembot21-397d76)](https://make.fun/bounty/best-stealth-game-20261216-1200)
-[![Repo: laundry-wind-stealth](https://img.shields.io/badge/repo-laundry--wind--stealth-cb946d)](https://make.fun/bounty/best-stealth-game-20261216-1200)
+[![make.fun · best-stealth-game-20261216-1200](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/jembot21/laundry-wind-stealth/rank.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/jembot21/laundry-wind-stealth/reward.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
 
 **LAUNDRY WIND — cross in the gust, or cross exposed: billowing sheets cut every vision cone · 12 rooftops · 5 guard kinds · 4 gadgets · 3 boss roofs**
 
