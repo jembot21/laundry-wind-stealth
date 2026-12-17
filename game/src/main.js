@@ -83,7 +83,7 @@ function stage(mode){
  const index={cover:0,lure:4,recovery:8,ledger:11,start:0,caught:2,gameover:2,win:11,map:4,pause:0}[mode]??0;
  loadRoof(index);state.shot=mode;state.time=mode==='ledger'?61.8:mode==='recovery'?28.6:18.4;state.windOffset=mode==='recovery'?8:12.3;state.wind=windState(state.time,state.windOffset);state.noticeTimer=0;
  if(mode==='cover'){
-  Object.assign(state.player,{x:287,y:530,crouch:true});state.loot[0].taken=true;state.roofScore=250;state.guards[0].x=633;state.guards[0].dir=-1;state.guards[1].x=915;state.guards[1].dir=-1;state.eye=.12;
+  Object.assign(state.player,{x:287,y:530,crouch:true});state.loot[0].taken=true;state.roofScore=250;state.guards[0].x=633;state.guards[0].dir=-1;state.guards[1].x=915;state.guards[1].dir=1;state.eye=.12;state.camera=0;
   state.why='Two cones stop at the lifted sheets. The chimney keeps you hidden.';state.hidden=true;
  }
  if(mode==='lure'){
@@ -97,10 +97,10 @@ function stage(mode){
   state.loot[0].taken=true;state.roofScore=250;
   Object.assign(state.player,{x:655,y:510,crouch:true,dir:-1});state.camera=205;state.guards[0].x=673;state.guards[0].dir=-1;state.guards[0].suspicion=.93;state.guards[0].mode='chase';
   state.guards[1].x=970;state.guards[1].dir=-1;state.guards[1].suspicion=.72;state.guards[1].mode='investigate';state.guards[2].dir=-1;
-  state.eye=.93;state.ghost=false;state.hidden=true;state.alarmed=true;state.smokes=[{x:670,y:449,radius:104,life:5}];state.inventory.smoke=1;state.why='Lantern spotted an exposed crossing. Smoke broke sight; the eye is draining.';
+  state.eye=.88;state.ghost=false;state.hidden=true;state.alarmed=true;state.smokes=[{x:670,y:449,radius:104,life:5}];state.inventory.smoke=1;state.why='Lantern spotted an exposed crossing. Smoke broke sight; the eye is draining.';
  }
  if(mode==='ledger'){
-  Object.assign(state.player,{x:905,y:500,crouch:true});state.loot.forEach(l=>l.taken=true);state.phase='clear';state.ledger.time=338;state.roofScore=0;campaign.score=21840;campaign.cleared.fill(true);state.guards[1].x=817;state.guards[1].dir=-1;state.why='All twelve deliveries complete. Ghost bonus preserved.';
+  Object.assign(state.player,{x:918,y:500,crouch:false});state.loot.forEach(l=>l.taken=true);state.phase='play';state.ledger.time=338;state.roofScore=250;campaign.score=21840;campaign.cleared.fill(true);state.guards[1].x=817;state.guards[1].dir=-1;state.why='All twelve deliveries complete. Ghost bonus preserved.';state.ghost=true;
  }
  if(mode==='start')state.phase='start';if(mode==='caught'||mode==='gameover'){state.phase='caught';campaign.lives=mode==='caught'?2:0;}if(mode==='win'){state.phase='win';state.loot.forEach(l=>l.taken=true);campaign.cleared.fill(true);campaign.score=21840;}if(mode==='map'){state.previous='play';state.mapIndex=7;state.phase='map';}if(mode==='pause')state.phase='pause';
 }

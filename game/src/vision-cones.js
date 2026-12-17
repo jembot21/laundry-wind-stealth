@@ -1,6 +1,6 @@
 import { KINDS } from './levels.js';
 import { sheetRect } from './wind-laundry.js';
-export const VIEW={x:0,y:179,w:982,h:439};
+export const VIEW={x:0,y:112,w:1280,h:506};
 export function obstacles(state){
  const a=state.level.covers.map(c=>({...c,type:'hard cover'}));
  for(const roof of state.level.roofs)a.push({x:roof.x,y:roof.y+5,w:roof.w,h:500,type:'roof facade'});

@@ -1,51 +1,25 @@
 import { C,box,txt,stroke,circle,bellIcon,wrap,poly } from './drawing.js';
-import { LEVELS,DISTRICTS,KINDS } from './levels.js';
+import { LEVELS,DISTRICTS } from './levels.js';
 export const mapHit=(x,y)=>y>=352&&y<=448&&x>=100&&x<1180?Math.min(11,Math.floor((x-100)/90)):-1;
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function eyeIcon(c,x,y,color){c.beginPath();c.moveTo(x-15,y);c.quadraticCurveTo(x,y-15,x+15,y);c.quadraticCurveTo(x,y+15,x-15,y);c.strokeStyle=color;c.lineWidth=2;c.stroke();circle(c,x,y,5,color);}
 function top(c,s){
- box(c,0,0,1280,179,C.deep);stroke(c,[[22,58],[1258,58]],'#56706a',1);
- bellIcon(c,34,28,.64);txt(c,'LAUNDRY WIND',58,43,35,C.cream,'serif');
- txt(c,'ROOF '+String(s.index+1).padStart(2,'0')+' / 12',478,28,16,C.teal,'bold');txt(c,s.level.name,478,49,19,C.cream,'serif');
- txt(c,DISTRICTS[s.level.district],1239,29,16,C.gold,'bold','right');txt(c,s.phase==='play'?'A COURIER’S FIELD NOTES':'TWELVE ROOFS. ONE QUIET WAY HOME.',1239,49,13,C.muted,'mono','right');
- box(c,22,68,1236,33,'#e4b37e',3);txt(c,'CROSS IN THE GUST, OR CROSS EXPOSED',640,92,23,'#29383a','bold','center');
+ box(c,0,0,1280,112,C.deep);bellIcon(c,27,24,.48);txt(c,'LAUNDRY WIND',48,34,23,C.cream,'serif');
+ txt(c,'ROOF '+String(s.index+1).padStart(2,'0')+' / 12',293,23,15,C.teal,'bold');txt(c,s.level.name,293,42,16,C.cream,'serif');
+ txt(c,'BELLS '+s.loot.filter(l=>l.taken).length+'/'+s.loot.length,480,28,16,C.gold,'bold');txt(c,'SCORE '+String(s.campaign.score+s.roofScore).padStart(5,'0'),610,28,16,C.cream,'mono');
+ const color=s.eye>.65?C.red:s.eye>.23?C.gold:C.teal;eyeIcon(c,815,24,color);box(c,837,16,145,15,'#07191f',7,'#3f595c');box(c,839,18,Math.max(2,141*s.eye),11,color,5);txt(c,Math.round(s.eye*100)+'%',990,29,16,color,'bold');
+ txt(c,(s.wind.gusting?'GUST ':'CALM ')+(s.wind.gusting?s.wind.remaining.toFixed(1):s.wind.next.toFixed(1))+'s',1050,28,17,C.teal,'bold');txt(c,'LIVES '+s.campaign.lives,1163,28,15,C.gold,'bold');txt(c,s.shot==='ledger'?'GHOST +750':s.ghost?'GHOST INTACT':'TRACE LEFT',1255,48,13,s.ghost?C.teal:C.red,'bold','right');
+ box(c,18,53,1244,34,'#e4b37e',3);txt(c,'CROSS IN THE GUST, OR CROSS EXPOSED',640,77,22,'#29383a','bold','center');
  const stolen=s.loot.filter(l=>l.taken).length;
- txt(c,'BELLS + PARCELS',28,124,13,C.muted,'bold');bellIcon(c,38,146,.48);txt(c,stolen+' / '+s.loot.length,56,156,24,C.gold,'bold');
- txt(c,'PAR '+clock(s.level.par),190,124,13,C.muted,'bold');txt(c,clock(s.time),190,156,27,s.time>s.level.par?C.red:C.cream,'mono');
- txt(c,'SCORE',300,124,13,C.muted,'bold');txt(c,String(s.campaign.score+s.roofScore).padStart(5,'0'),300,155,23,C.cream,'mono');
- const color=s.eye>.65?C.red:s.eye>.23?C.gold:C.teal;
- eyeIcon(c,464,139,color);txt(c,'EYE',489,124,13,color,'bold');txt(c,Math.round(s.eye*100)+'%',733,125,18,color,'bold','right');
- box(c,488,136,245,17,'#07191f',8,'#3f595c');box(c,490,138,Math.max(2,241*s.eye),13,color,6);
- txt(c,s.eye>.8?'BREAK SIGHT NOW':s.hidden?'HIDDEN · EYE DRAINS':'EXPOSED · FIND COVER',488,170,12,color,'bold');
- txt(c,s.wind.gusting?'WIND · GUST ACTIVE':'WIND · NEXT GUST',785,125,14,C.teal,'bold');txt(c,s.wind.gusting?s.wind.remaining.toFixed(1)+'s':s.wind.next.toFixed(1)+'s',1055,126,22,C.cream,'mono','right');
- for(let i=0;i<28;i++){const h=4+Math.sin(i/28*Math.PI)**2*14;box(c,786+i*9.5,151-h,6,h,i/28<s.wind.strength?C.teal:'#3b5358',2);}
- txt(c,s.wind.gusting?'SHEETS SOLID · STEPS MASKED':'SHEETS LIMP · STEPS AUDIBLE',785,170,12,C.muted,'bold');
- txt(c,'LIVES',1120,125,13,C.muted,'bold');for(let i=0;i<3;i++){poly(c,[[1128+i*30,136],[1140+i*30,146],[1128+i*30,156],[1116+i*30,146]],i<s.campaign.lives?C.gold:'#32464d');}
- txt(c,s.ghost?'GHOST INTACT':'TRACE LEFT',1250,172,13,s.ghost?C.teal:C.red,'bold','right');
-}
-function dossier(c,s){
- box(c,982,179,298,439,'#162e37');stroke(c,[[982,179],[982,618]],'#9a8c6c',2);
- txt(c,'YOUR CALL',1004,211,23,C.cream,'serif');txt(c,'PATIENCE / PACE',1256,209,11,C.teal,'mono','right');
- box(c,1004,226,252,133,'#254742',6,'#587a66');txt(c,'WAIT FOR GUST',1018,253,18,C.teal,'bold');txt(c,'Sheets cut cones.',1018,276,17,C.cream);txt(c,'Par clock runs.',1018,297,17,C.cream);
- stroke(c,[[1018,309],[1240,309]],'#5b7362',1);txt(c,'DASH EXPOSED',1018,332,18,C.gold,'bold');txt(c,'Fast crossing. Eye fills.',1018,352,15,C.cream);
- txt(c,'GUARD INTENT',1005,388,14,C.gold,'bold');
- const guards=[...s.guards].sort((a,b)=>Math.abs(a.x-s.player.x)-Math.abs(b.x-s.player.x)).slice(0,3);
- guards.forEach((g,i)=>{
-  const y=416+i*39,col=g.mode==='chase'?C.red:g.mode==='investigate'?C.gold:C.teal;
-  box(c,1005,y-13,4,28,col,1);txt(c,KINDS[g.kind].name.toUpperCase(),1017,y,13,C.cream,'bold');
-  const action=g.mode==='chase'?'ALARM · pursuing':g.mode==='investigate'?'? Investigating noise':g.kind==='sentry'?'Sweeps from this perch':g.wait>0?'Pauses · looks '+(g.dir>0?'right':'left'):'Patrols '+(g.dir>0?'right →':'← left');
-  txt(c,action,1017,y+18,15,col);
- });
- stroke(c,[[1005,525],[1255,525]],'#426061',1);txt(c,'WHY SPOTTED / WHY SAFE',1005,546,13,C.gold,'bold');wrap(c,s.why,1005,569,249,15,C.cream,20);
+ txt(c,s.eye>.8&&s.hidden?'LOS BROKEN — METER FALLING':s.wind.gusting?'GUST: SHEETS BLOCK SIGHT':s.eye>.23?'NOISE: GUARD INVESTIGATING':'CALM: SHEETS LIMP — EXPOSED',640,105,15,s.eye>.65?C.red:C.teal,'bold','center');
+ // The in-world state line at y=105 replaces the old advice and guard panel.
 }
 function bottom(c,s){
  box(c,0,618,1280,102,C.deep);stroke(c,[[22,618],[1258,618]],'#637a6c',1);
- const items=[['J / CLICK','PEBBLE',s.inventory.pebble],['F','SMOKE',s.inventory.smoke],['G','GUST WHISTLE',s.inventory.whistle],['H','SOFT SOCKS',s.inventory.socks]];
- items.forEach((a,i)=>{const x=22+i*241;box(c,x,630,228,42,'#223c43',5,'#3d5a5b');box(c,x+6,636,a[0].length>3?76:28,28,'#cdb58e',3);txt(c,a[0],x+(a[0].length>3?44:20),655,a[0].length>3?11:17,'#19323b','bold','center');txt(c,a[1],x+(a[0].length>3?91:44),656,a[1].length>9?15:17,C.cream,'bold');txt(c,'×'+a[2],x+216,656,19,a[2]?C.teal:C.muted,'mono','right');});
- txt(c,'12 ROOFS',1252,646,18,C.gold,'bold','right');txt(c,'5 GUARDS · 4 GADGETS',1252,668,13,C.muted,'bold','right');
- txt(c,'A/D MOVE  ·  SPACE JUMP  ·  S CROUCH  ·  SHIFT SNEAK  ·  W CLIMB  ·  E TAKE / EXIT',26,696,16,C.cream);
- txt(c,'M MAP  ·  P PAUSE  ·  R RETRY  ·  V MUTE',1253,696,14,C.teal,'bold','right');
- txt(c,'HARD COVER ALWAYS BLOCKS SIGHT. BILLOWING LAUNDRY BLOCKS SIGHT AND SOUND.',26,715,11,C.muted,'mono');txt(c,'3 DISTRICTS  /  3 BELL-CAPTAINS  /  OFFLINE',1252,715,11,C.muted,'mono','right');
+ const items=[['J','PEBBLE',s.inventory.pebble],['F','SMOKE',s.inventory.smoke],['G','WHISTLE',s.inventory.whistle],['H','SOCKS',s.inventory.socks]];
+ items.forEach((a,i)=>{const x=20+i*138;txt(c,a[0],x,650,17,C.gold,'bold');txt(c,a[1]+' ×'+a[2],x+23,650,14,C.cream,'bold');});
+ txt(c,'A/D MOVE · SPACE JUMP · S CROUCH · SHIFT SNEAK · W CLIMB · E TAKE / EXIT · M MAP · P PAUSE · R RETRY · V MUTE',640,680,15,C.teal,'bold','center');
+ txt(c,'HARD COVER BLOCKS SIGHT · GUST LAUNDRY CUTS VISION AND SOUND',640,706,13,C.muted,'bold','center');
 }
 export function mapStrip(c,s,y=443,x=100,w=1080){
  const cell=w/12;
@@ -95,12 +69,10 @@ function pause(c,s){veil(c);box(c,312,254,656,275,'#142e39f7',8,'#a2a484');txt(c
 function caught(c,s){veil(c);box(c,287,226,706,345,'#292c38f8',9,'#d88a75');txt(c,s.campaign.lives?'A FOOTSTEP TOO MANY.':'THE ROOFS REMEMBER.',640,267,17,C.red,'bold','center');txt(c,s.campaign.lives?'Caught in the open.':'The delivery ends here.',640,327,43,C.cream,'serif','center');wrap(c,s.fell?'Mind the gap. Jump from the edge, or use a drainpipe.':'An alarm is recoverable. Break the cone with smoke, a sheet or a chimney before a guard reaches you.',337,372,610,21,C.cream,29);button(c,s.campaign.lives?'ENTER · RETRY THIS ROOF':'ENTER · NEW CAMPAIGN',435,459,410);txt(c,s.campaign.lives+' lives remaining · M to choose a different roof',640,539,18,C.muted,'sans','center');}
 function win(c,s){veil(c);box(c,164,205,952,393,'#153d3bf7',10,'#c0c894');txt(c,'TWELVE ROOFTOPS. NOT A SINGLE NAME.',640,249,17,C.teal,'bold','center');txt(c,'LAUNDRY WIND',640,311,61,C.cream,'serif','center');txt(c,'The town wakes to a gentler kind of silence.',640,350,23,C.cream,'serif','center');txt(c,'CAMPAIGN SCORE  '+s.campaign.score,640,397,29,C.gold,'mono','center');mapStrip(c,s,420,201,878);button(c,'ENTER · START ANOTHER RUN',421,524,438);}
 export function drawHUD(c,s){
- top(c,s);dossier(c,s);bottom(c,s);
+ top(c,s);bottom(c,s);
  if(s.phase==='play'){
-  box(c,18,191,Math.min(940,Math.max(390,s.level.hint.length*7.4)),29,'#1c343ad9',3);txt(c,s.level.hint,30,211,15,C.cream);
-  const tag=s.socks>0?'SOFT SOCKS · '+s.socks.toFixed(1)+'s':s.hidden?'HIDDEN':s.eye>.7?'NEAR MISS · BREAK SIGHT':'EXPOSED';
-  const x=Math.max(70,Math.min(917,s.player.x-s.camera));box(c,x-62,s.player.y+17,124,22,'#173a3ce8',4);txt(c,tag,x,s.player.y+33,tag.length>19?10:12,s.hidden?C.teal:s.eye>.7?C.red:C.gold,'bold','center');
   if(s.noticeTimer>0){box(c,22,578,936,28,'#172f39e8',3);txt(c,s.notice,490,598,17,C.cream,'sans','center');}
  }
+ if(s.shot==='ledger')mapStrip(c,s,538,24,1232);
  if(s.phase==='start')start(c,s);if(s.phase==='clear')clear(c,s);if(s.phase==='map')map(c,s);if(s.phase==='pause')pause(c,s);if(s.phase==='caught')caught(c,s);if(s.phase==='win')win(c,s);
 }

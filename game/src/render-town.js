@@ -25,7 +25,7 @@ function backdrop(c,state){
   }
   b.globalAlpha=.055;for(let i=0;i<6000;i++){const x=r()*1280,y=r()*720;b.fillStyle=r()>.5?'#fff0c5':'#172b37';b.fillRect(x,y,1+r()*2,1);}b.globalAlpha=1;cachedDistrict=d;
  }
- c.drawImage(cached,0,0);
+ c.save();c.globalAlpha=.76;c.drawImage(cached,0,0);c.restore();
  // Narrow wisps, swallows and distant cooking smoke give the roofline scale.
  for(let i=0;i<7;i++){
   const x=(i*177+state.time*6)%1080-50,y=227+i%3*29;
@@ -105,8 +105,8 @@ function sheet(c,l,state){
   stroke(c,[[l.x,l.y+5],[l.x+l.w,l.y+5]],'#eee3d2',2);c.restore();
   txt(c,'LIMP · NO COVER',l.x-9,l.y-17,12,'#efe3ce');return;
  }
- const g=c.createLinearGradient(r.x,0,r.x+r.w,0);g.addColorStop(0,'#fff8e4');g.addColorStop(.3,l.color);g.addColorStop(.53,'#fffbea');g.addColorStop(.76,l.color);g.addColorStop(1,'#bcb4a7');
- c.save();c.globalAlpha=.79;c.shadowColor='#0b253844';c.shadowBlur=9;
+ const g=c.createLinearGradient(r.x,0,r.x+r.w,0);g.addColorStop(0,'#b3a89a');g.addColorStop(.3,l.color);g.addColorStop(.53,'#fff4d2');g.addColorStop(.76,l.color);g.addColorStop(1,'#776e69');
+ c.save();c.globalAlpha=.63;c.shadowColor='#0b253844';c.shadowBlur=9;
  c.beginPath();c.moveTo(r.x,r.y);c.bezierCurveTo(r.x+r.w*.3,r.y+13,r.x+r.w*.7,r.y-10,r.x+r.w,r.y+4);c.bezierCurveTo(r.x+r.w-20*s,r.y+r.h*.4,r.x+r.w+17*s,r.y+r.h*.7,r.x+r.w-5,r.y+r.h);c.bezierCurveTo(r.x+r.w*.6,r.y+r.h-22*s,r.x+r.w*.3,r.y+r.h+9*s,r.x-3,r.y+r.h-2);c.bezierCurveTo(r.x+19*s,r.y+r.h*.6,r.x-12*s,r.y+r.h*.3,r.x,r.y);c.closePath();c.fillStyle=g;c.fill();c.strokeStyle='#fff1d6';c.lineWidth=2;c.stroke();c.shadowBlur=0;
  for(let i=1;i<4;i++){
   const x=r.x+i*r.w/4;c.beginPath();c.moveTo(x,r.y+8);c.bezierCurveTo(x-17*s,r.y+r.h*.33,x+14*s,r.y+r.h*.7,x-3,r.y+r.h-12);c.strokeStyle=i%2?'#655e5824':'#fffef066';c.lineWidth=i%2?6:3;c.stroke();
@@ -116,15 +116,21 @@ function sheet(c,l,state){
  stroke(c,[[r.x+r.w*.68,r.y+33],[r.x+r.w*.9,r.y+33]],'#73898799',3);
  poly(c,[[r.x+r.w*.72,r.y+67],[r.x+r.w*.84,r.y+64],[r.x+r.w*.86,r.y+91],[r.x+r.w*.7,r.y+94]],'#bd6e6599','#76595188',1);
  for(let i=0;i<3;i++)stroke(c,[[r.x+5,r.y+112+i*17],[r.x+r.w-8,r.y+110+i*18]],i===1?'#b9776688':'#fff8e877',i===1?4:2);
+ // The billowing cloth keeps a thin fabric field, with recognizable garments hanging on its line.
+ const garments=[{x:.13,w:.2,h:78,k:0},{x:.42,w:.18,h:104,k:1},{x:.69,w:.19,h:90,k:2}];
+ for(const a of garments){const x=r.x+r.w*a.x,w=r.w*a.w,y=r.y+18; c.save();c.globalAlpha=.8;
+  if(a.k===0)poly(c,[[x+w*.28,y],[x+w*.72,y],[x+w*.76,y+11],[x+w,y+20],[x+w*.86,y+37],[x+w*.72,y+31],[x+w*.72,y+a.h],[x+w*.28,y+a.h],[x+w*.28,y+31],[x+w*.14,y+37],[x,y+20],[x+w*.24,y+11]],'#d4a279','#674f49',2);
+  if(a.k===1)poly(c,[[x+w*.28,y],[x+w*.72,y],[x+w*.68,y+26],[x+w*.9,y+a.h],[x+w*.58,y+a.h],[x+w*.5,y+42],[x+w*.42,y+a.h],[x+w*.1,y+a.h],[x+w*.32,y+26]],'#b7c5be','#536267',2);
+  if(a.k===2)poly(c,[[x,y],[x+w,y],[x+w*.88,y+a.h*.75],[x+w*.52,y+a.h*.75],[x+w*.5,y+a.h],[x+w*.12,y+a.h]],'#bd7770','#594649',2);
+  c.restore();}
  stroke(c,[[r.x+8,r.y+12],[r.x+r.w-7,r.y+13]],'#fff8e6cc',2);
  stroke(c,[[r.x+4,r.y+r.h-12],[r.x+r.w-8,r.y+r.h-11]],'#927f7244',1);
  for(const x of [r.x+9,r.x+r.w-11])box(c,x,r.y-5,5,13,'#8e6544',1);
  c.restore();
- if(state.shot==='cover'){box(c,l.x-12,l.y-42,170,25,'#153f41ed',4);txt(c,'SHEET CUTS THE CONE',l.x-3,l.y-24,13,'#b7ffdf','bold');}
 }
 function shadow(c,x,y,w){c.save();c.scale(1,.3);circle(c,x,y/.3,w,'#15293677');c.restore();}
 function courier(c,p,t,hidden){
- c.save();c.translate(p.x,p.y);const crouch=p.crouch,walk=Math.abs(p.vx)>0?Math.sin(t*12)*7:0;
+ c.save();c.translate(p.x,p.y);c.scale(1.24,1.24);const crouch=p.crouch,walk=Math.abs(p.vx)>0?Math.sin(t*12)*7:0;
  shadow(c,0,2,26);c.scale(p.dir*(crouch?1.12:1),crouch?1.12:1);
  if(crouch){
   poly(c,[[-18,-31],[-30,-9],[-18,-3],[2,-18],[18,-5],[30,-5],[27,-14],[8,-34]],'#203740','#0e2b32',2);
@@ -147,7 +153,7 @@ function courier(c,p,t,hidden){
  if(hidden){stroke(c,[[p.x-25,p.y+8],[p.x+25,p.y+8]],'#93efcc',3);}
 }
 function guardSprite(c,g,t){
- c.save();c.translate(g.x,g.y);c.scale(g.dir*1.15,1.15);shadow(c,0,3,25);
+ c.save();c.translate(g.x,g.y);c.scale(g.dir*1.27,1.27);shadow(c,0,3,25);
  if(g.kind==='hound'){
   const w=Math.sin(g.step*4)*5;
   stroke(c,[[-21,-17],[-22+w,-2]],'#302f38',7);stroke(c,[[17,-17],[21-w,-2]],'#302f38',7);
@@ -190,16 +196,17 @@ function loot(c,state){
  for(const l of state.loot){if(l.taken)continue;
   const bob=Math.sin(state.time*2+l.x)*3;
   const g=c.createRadialGradient(l.x,l.y,1,l.x,l.y,35);g.addColorStop(0,'#ffd28144');g.addColorStop(1,'#ffd28100');c.fillStyle=g;c.fillRect(l.x-35,l.y-35,70,70);
-  if(l.kind==='bell')bellIcon(c,l.x,l.y+bob,.9);
+  if(l.kind==='bell')bellIcon(c,l.x,l.y+bob,1.15);
   else{box(c,l.x-14,l.y-12+bob,28,25,'#d4ad79',3,'#ffe0a5');stroke(c,[[l.x,l.y-11+bob],[l.x,l.y+11+bob]],'#775644',3);stroke(c,[[l.x-13,l.y+bob],[l.x+13,l.y+bob]],'#775644',2);}
-  if(Math.abs(state.player.x-l.x)<57&&Math.abs(state.player.y-l.y)<100)txt(c,'E · TAKE',l.x,l.y-30,14,'#ffe5ab','bold','center');
+  box(c,l.x-34,l.y-45,68,23,'#243d38e8',3,'#e6c77c');txt(c,l.kind==='bell'?'BELL':'PARCEL',l.x,l.y-29,14,'#fff0c8','bold','center');
+  if(Math.abs(state.player.x-l.x)<57&&Math.abs(state.player.y-l.y)<100)txt(c,'E · TAKE',l.x,l.y-54,14,'#ffe5ab','bold','center');
  }
 }
 function pebbleArc(c,p,alpha=1){
  c.save();c.globalAlpha=alpha;c.setLineDash([6,6]);c.beginPath();for(let i=0;i<=36;i++){const t=i/36,x=p.ox+(p.tx-p.ox)*t,y=p.oy+(p.ty-p.oy)*t-Math.sin(t*Math.PI)*140;i?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle='#ffdfa6';c.lineWidth=2;c.stroke();c.setLineDash([]);circle(c,p.x,p.y,4,'#fff1d4');circle(c,p.tx,p.ty,10,'#ffc67722','#e8c287');c.restore();
 }
 export function renderTown(c,state){
- c.save();c.beginPath();c.rect(VIEW.x,VIEW.y,VIEW.w,VIEW.h);c.clip();backdrop(c,state);c.translate(-state.camera,0);
+ c.save();c.beginPath();c.rect(VIEW.x,VIEW.y,VIEW.w,VIEW.h);c.clip();backdrop(c,state);c.translate(-state.camera,0);if(state.shot==='cover')c.scale(1.25,1);
  state.level.roofs.forEach((r,i)=>building(c,r,i,state.level.district,state.time));
  for(const l of state.level.pipes){stroke(c,[[l.x,l.top-7],[l.x,l.bottom]],'#b1a183',7);stroke(c,[[l.x-2,l.top],[l.x-2,l.bottom]],'#5d6c6b',2);for(let y=l.top+13;y<l.bottom;y+=20)stroke(c,[[l.x-8,y],[l.x+8,y]],'#d7c49c',3);}
  const blocks=obstacles(state);
@@ -217,13 +224,19 @@ export function renderTown(c,state){
   const r=state.level.roofs[i];stroke(c,[[r.x+18,r.y-177],[r.x+r.w/2,r.y-153],[r.x+r.w-10,r.y-175]],'#2f4040',1);
   for(let j=0;j<7;j++){const x=r.x+26+j*(r.w-48)/6,y=r.y-174+Math.sin(j/6*Math.PI)*19;circle(c,x,y,3,'#ffe6aa');circle(c,x,y,8,'#ffd77b0b');}
  }
- state.level.covers.forEach(p=>cover(c,p,state.time));state.level.lines.forEach(l=>sheet(c,l,state));exit(c,state);loot(c,state);
+ state.level.covers.forEach(p=>cover(c,p,state.time));state.level.lines.forEach(l=>sheet(c,l,state));
+ if(state.shot==='cover'){
+  box(c,24,475,82,24,'#183c3be8',3,'#d9c087');txt(c,'ENTRY',65,492,14,'#fff0c8','bold','center');
+  for(const l of state.level.lines){const r=sheetRect(l,state.wind,state.time),g=state.guards.reduce((a,b)=>Math.abs(b.x-(r.x+r.w/2))<Math.abs(a.x-(r.x+r.w/2))?b:a,state.guards[0]);const blocked=(g.x>r.x+r.w&&g.dir<0)||(g.x<r.x&&g.dir>0);if(!blocked)continue;const cx=g.x>r.x+r.w?r.x+r.w:r.x,cy=Math.max(r.y+18,Math.min(r.y+r.h-18,g.y-65));circle(c,cx,cy,10,'#fff2c8','#ff6f39');poly(c,[[cx+(g.x>cx?-17:17),cy-5],[cx,cy],[cx+(g.x>cx?-17:17),cy+5]],'#ff6f39');box(c,l.x-12,l.y-42,170,25,'#153f41ed',4);txt(c,'SHEET CUTS THE CONE',l.x-3,l.y-24,13,'#b7ffdf','bold');}
+ }
+ exit(c,state);loot(c,state);
  for(const g of state.guards)guardSprite(c,g,state.time);
  for(const s of state.smokes){
   c.save();c.globalAlpha=Math.min(.83,s.life/2);for(let i=0;i<13;i++){const a=i*2.4,r=s.radius*.55,x=s.x+Math.cos(a)*r,y=s.y+Math.sin(a)*r;const g=c.createRadialGradient(x,y,3,x,y,s.radius*.65);g.addColorStop(0,'#d1e2decc');g.addColorStop(1,'#a3d0c000');c.fillStyle=g;c.fillRect(x-s.radius,y-s.radius,s.radius*2,s.radius*2);}c.restore();
   txt(c,'SMOKE · LOS BROKEN',s.x,s.y-s.radius-12,15,'#c6ffe0','bold','center');
  }
  courier(c,state.player,state.time,state.hidden);
+ if(state.shot==='cover'||state.shot==='lure')for(const p of state.level.covers)if(p.kind==='chimney')cover(c,p,state.time);
  for(const p of state.pebbles)pebbleArc(c,p);if(state.lastLure&&state.lastLure.life>0)pebbleArc(c,state.lastLure,Math.min(1,state.lastLure.life));
  for(const n of state.noises){c.save();c.globalAlpha=n.life*.4;c.setLineDash([5,7]);c.beginPath();c.ellipse(n.x,n.y-12,n.radius*(1-n.life*.65),23,0,0,7);c.strokeStyle='#ffe5af';c.lineWidth=2;c.stroke();c.restore();}
  if(state.wind.strength>0){
