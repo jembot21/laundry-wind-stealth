@@ -15,11 +15,10 @@ function top(c,s){
  // The in-world state line at y=105 replaces the old advice and guard panel.
 }
 function bottom(c,s){
- box(c,0,618,1280,102,C.deep);stroke(c,[[22,618],[1258,618]],'#637a6c',1);
+ box(c,0,618,1280,82,C.deep);stroke(c,[[22,618],[1258,618]],'#637a6c',1);
  const items=[['J','PEBBLE',s.inventory.pebble],['F','SMOKE',s.inventory.smoke],['G','WHISTLE',s.inventory.whistle],['H','SOCKS',s.inventory.socks]];
- items.forEach((a,i)=>{const x=20+i*138;txt(c,a[0],x,650,17,C.gold,'bold');txt(c,a[1]+' ×'+a[2],x+23,650,14,C.cream,'bold');});
- txt(c,'A/D MOVE · SPACE JUMP · S CROUCH · SHIFT SNEAK · W CLIMB · E TAKE / EXIT · M MAP · P PAUSE · R RETRY · V MUTE',640,680,15,C.teal,'bold','center');
- txt(c,'HARD COVER BLOCKS SIGHT · GUST LAUNDRY CUTS VISION AND SOUND',640,706,13,C.muted,'bold','center');
+ items.forEach((a,i)=>{const x=20+i*138;txt(c,a[0],x,648,16,C.gold,'bold');txt(c,a[1]+' ×'+a[2],x+23,648,14,C.cream,'bold');});
+ txt(c,'A/D MOVE · SPACE JUMP · S CROUCH · SHIFT SNEAK · W CLIMB · E TAKE / EXIT · M MAP · P PAUSE · R RETRY · V MUTE',640,683,14,C.teal,'bold','center');
 }
 export function mapStrip(c,s,y=443,x=100,w=1080){
  const cell=w/12;
@@ -73,6 +72,20 @@ export function drawHUD(c,s){
  if(s.phase==='play'){
   if(s.noticeTimer>0){box(c,22,578,936,28,'#172f39e8',3);txt(c,s.notice,490,598,17,C.cream,'sans','center');}
  }
- if(s.shot==='ledger')mapStrip(c,s,538,24,1232);
+ if(s.shot==='ledger'){
+  box(c,42,161,428,153,'#122d36f2',7,'#a4b799');
+  txt(c,'CAMPAIGN LEDGER · ALL ROOFS CLEAR',64,192,17,C.teal,'bold');
+  txt(c,'GHOST +750',64,241,39,C.cream,'bold');
+  txt(c,'SCORE  '+(s.campaign.score+s.roofScore),64,284,25,C.gold,'mono');
+  box(c,272,504,736,31,'#122d36f2',3,'#a4b799');
+  txt(c,'12 ROOFTOPS · 5 GUARD KINDS · 4 GADGETS',640,527,20,C.gold,'bold','center');
+  mapStrip(c,s,538,24,1232);
+ }
+ if(s.shot==='recovery'){
+  box(c,39,156,424,102,'#122d36f2',7,'#e39b81');
+  txt(c,'88%',61,209,45,C.red,'bold');
+  txt(c,'EYE · RECOVERING',179,195,20,C.cream,'bold');
+  txt(c,'LOS BROKEN — METER FALLING',61,240,20,C.teal,'bold');
+ }
  if(s.phase==='start')start(c,s);if(s.phase==='clear')clear(c,s);if(s.phase==='map')map(c,s);if(s.phase==='pause')pause(c,s);if(s.phase==='caught')caught(c,s);if(s.phase==='win')win(c,s);
 }
