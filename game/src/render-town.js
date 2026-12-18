@@ -212,8 +212,11 @@ export function renderTown(c,state){
  const blocks=obstacles(state);
  for(const g of state.guards){
   const e=eye(g),points=conePoints(g,state,blocks),hot=g.suspicion>.65,range=KINDS[g.kind].range;
-  const fill=c.createRadialGradient(e.x,e.y,2,e.x,e.y,range);fill.addColorStop(0,hot?'#ff4538aa':'#ffb52c99');fill.addColorStop(.62,hot?'#ff553f82':'#ff9d2678');fill.addColorStop(1,hot?'#ff3c3266':'#ff872355');
-  poly(c,points.map(p=>[p.x,p.y]),fill,hot?'#ff584fff':'#ffc451f5',3);
+  const cone=points.map(p=>[p.x,p.y]);
+  poly(c,cone,'#101d2baa',null,5);
+  const fill=c.createRadialGradient(e.x,e.y,2,e.x,e.y,range);fill.addColorStop(0,hot?'#e7433f98':'#d18a2682');fill.addColorStop(.62,hot?'#df4d467c':'#c879266d');fill.addColorStop(1,hot?'#c93c3e62':'#b566285f');
+  poly(c,cone,fill,null);
+  poly(c,cone,'#00000000',hot?'#ff7564f2':'#ffd06af5',3);
   circle(c,e.x,e.y,6,hot?'#ff695d':'#ffe39a','#fff0bd');
   if(g.kind==='lantern'){
    const pool=c.createRadialGradient(g.x+g.dir*55,g.y-24,5,g.x+g.dir*55,g.y-24,112);pool.addColorStop(0,'#ffca7055');pool.addColorStop(1,'#ffca7000');c.fillStyle=pool;c.fillRect(g.x-130,g.y-160,260,190);
@@ -232,8 +235,9 @@ export function renderTown(c,state){
    if(!blockers.length)continue;
    const g=blockers.reduce((a,b)=>Math.abs(b.x-(r.x+r.w/2))<Math.abs(a.x-(r.x+r.w/2))?b:a,blockers[0]);
    const cx=g.x>r.x+r.w?r.x+r.w:r.x,cy=Math.max(r.y+18,Math.min(r.y+r.h-18,g.y-65));
+   poly(c,[[cx,cy-12],[cx+(g.x>cx?34:-34),cy-28],[cx+(g.x>cx?44:-44),cy+28],[cx,cy+12]],'#09172488','#091724bb',2);
    circle(c,cx,cy,10,'#fff2c8','#ff6f39');poly(c,[[cx+(g.x>cx?-17:17),cy-5],[cx,cy],[cx+(g.x>cx?-17:17),cy+5]],'#ff6f39');
-   box(c,l.x-12,l.y-42,170,25,'#153f41ed',4);txt(c,'SHEET CUTS THE CONE',l.x-3,l.y-24,13,'#b7ffdf','bold');
+   box(c,l.x-12,l.y+4,170,25,'#153f41ed',4);txt(c,'SHEET CUTS THE CONE',l.x-3,l.y+22,13,'#b7ffdf','bold');
   }
  }
  exit(c,state);loot(c,state);

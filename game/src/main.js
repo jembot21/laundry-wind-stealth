@@ -84,13 +84,13 @@ function stage(mode){
  loadRoof(index);state.shot=mode;state.time=mode==='ledger'||mode==='boss'?61.8:mode==='recovery'?28.6:18.4;state.windOffset=mode==='recovery'?8:12.3;state.wind=windState(state.time,state.windOffset);state.noticeTimer=0;
  if(mode==='cover'){
   // A film-only arrangement of the same roofs, cover and patrol types.
-  // The clear left sweep contrasts with two cones stopped by the right sheet.
-  state.level={...state.level,covers:[{kind:'chimney',x:105,y:434,w:62,h:96},{kind:'crate',x:565,y:482,w:48,h:48},{kind:'crate',x:850,y:453,w:52,h:42}],
-   lines:[{x:525,y:275,w:130,len:250,color:'#e8d0aa'}]};
-  Object.assign(state.player,{x:480,y:530,crouch:true,dir:1});state.loot[0].taken=true;Object.assign(state.loot[1],{x:610,y:469});state.roofScore=250;
-  Object.assign(state.guards[0],{x:665,y:530,dir:1,suspicion:.12,mode:'patrol'});
-  Object.assign(state.guards[1],{x:760,y:530,dir:-1,suspicion:.08,mode:'patrol'});
-  state.guards.push({...state.guards[0],kind:'lantern',x:850,y:530,dir:-1,a:825,b:875,suspicion:.1,mode:'patrol'});
+  // The courier is crossing the near sheet while one left cone stays unobstructed.
+  state.level={...state.level,covers:[{kind:'chimney',x:105,y:434,w:62,h:96},{kind:'crate',x:612,y:482,w:48,h:48},{kind:'crate',x:850,y:453,w:52,h:42}],
+   lines:[{x:214,y:292,w:108,len:224,color:'#e5cfac'},{x:455,y:278,w:126,len:246,color:'#d8b6a4'}]};
+  Object.assign(state.player,{x:520,y:530,crouch:true,dir:1});state.loot[0].taken=true;Object.assign(state.loot[1],{x:640,y:469});state.roofScore=250;
+  Object.assign(state.guards[0],{x:338,y:530,dir:1,suspicion:.12,mode:'patrol'});
+  Object.assign(state.guards[1],{x:748,y:530,dir:-1,suspicion:.08,mode:'patrol'});
+  state.guards.push({...state.guards[0],kind:'lantern',x:850,y:530,dir:-1,a:805,b:900,suspicion:.1,mode:'patrol'});
   state.eye=.12;state.camera=0;state.why='Three patrol cones. The gust lifts the sheet into cover.';state.hidden=true;
  }
  if(mode==='lure'){
@@ -102,17 +102,17 @@ function stage(mode){
  }
  if(mode==='recovery'){
   state.loot[0].taken=true;state.roofScore=250;
-  Object.assign(state.player,{x:425,y:510,crouch:false,dir:1});state.camera=0;
+  Object.assign(state.player,{x:425,y:510,crouch:false,dir:1});state.camera=210;
   Object.assign(state.guards[0],{kind:'lantern',x:795,y:555,dir:-1,suspicion:.93,mode:'chase'});
   Object.assign(state.guards[1],{x:1065,y:555,dir:-1,suspicion:.72,mode:'investigate'});state.guards[2].dir=-1;
   state.eye=.88;state.ghost=false;state.hidden=true;state.alarmed=true;state.smokes=[{x:575,y:451,radius:83,life:5}];state.inventory.smoke=1;state.why='Smoke breaks the captain’s line of sight; suspicion is falling.';
  }
  if(mode==='boss'){
-  Object.assign(state.player,{x:205,y:540,crouch:false,dir:1});state.loot.forEach(l=>l.taken=true);state.roofScore=750;state.campaign.score=21340;state.campaign.cleared.fill(true);
-  Object.assign(state.guards[0],{x:450,y:540,dir:-1,suspicion:.18,mode:'patrol'});
-  Object.assign(state.guards[1],{x:890,y:500,dir:-1,suspicion:.12,mode:'patrol'});
-  state.guards.push({...state.guards[0],kind:'lantern',x:625,y:540,dir:-1,a:600,b:650,suspicion:.16,mode:'patrol'});
-  state.guards.push({...state.guards[0],kind:'hound',x:750,y:500,dir:-1,a:735,b:790,suspicion:.12,mode:'patrol'});
+  Object.assign(state.player,{x:260,y:540,crouch:false,dir:1});state.loot.forEach(l=>l.taken=true);state.roofScore=750;state.campaign.score=21340;state.campaign.cleared.fill(true);
+  Object.assign(state.guards[0],{x:470,y:540,dir:-1,suspicion:.18,mode:'patrol'});
+  Object.assign(state.guards[1],{x:965,y:500,dir:-1,suspicion:.12,mode:'patrol'});
+  state.guards.push({...state.guards[0],kind:'lantern',x:635,y:540,dir:-1,a:600,b:690,suspicion:.16,mode:'patrol'});
+  state.guards.push({...state.guards[0],kind:'hound',x:785,y:500,dir:-1,a:735,b:820,suspicion:.12,mode:'patrol'});
   state.eye=.08;state.ghost=true;state.windOffset=8;state.wind=windState(state.time,state.windOffset);state.why='The Bell-captain guards the last window at daybreak.';
  }
  if(mode==='ledger'){
