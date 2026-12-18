@@ -84,13 +84,13 @@ function stage(mode){
  loadRoof(index);state.shot=mode;state.time=mode==='ledger'||mode==='boss'?61.8:mode==='recovery'?28.6:18.4;state.windOffset=mode==='recovery'?8:12.3;state.wind=windState(state.time,state.windOffset);state.noticeTimer=0;
  if(mode==='cover'){
   // A film-only arrangement of the same roofs, cover and patrol types.
-  // The courier is crossing the near sheet while one left cone stays unobstructed.
+  // The courier crosses the near sheet between threats on both sides.
   state.level={...state.level,covers:[{kind:'chimney',x:105,y:434,w:62,h:96},{kind:'crate',x:612,y:482,w:48,h:48},{kind:'crate',x:850,y:453,w:52,h:42}],
-   lines:[{x:214,y:292,w:108,len:224,color:'#e5cfac'},{x:455,y:278,w:126,len:246,color:'#d8b6a4'}]};
+   lines:[{x:150,y:292,w:108,len:224,color:'#e5cfac'},{x:455,y:278,w:126,len:246,color:'#d8b6a4'}]};
   Object.assign(state.player,{x:520,y:530,crouch:true,dir:1});state.loot[0].taken=true;Object.assign(state.loot[1],{x:640,y:469});state.roofScore=250;
-  Object.assign(state.guards[0],{x:338,y:530,dir:1,suspicion:.12,mode:'patrol'});
+  Object.assign(state.guards[0],{x:425,y:530,dir:-1,suspicion:.12,mode:'patrol'});
   Object.assign(state.guards[1],{x:748,y:530,dir:-1,suspicion:.08,mode:'patrol'});
-  state.guards.push({...state.guards[0],kind:'lantern',x:850,y:530,dir:-1,a:805,b:900,suspicion:.1,mode:'patrol'});
+  state.guards.push({...state.guards[0],kind:'lantern',x:930,y:530,dir:-1,a:900,b:960,suspicion:.1,mode:'patrol'});
   state.eye=.12;state.camera=0;state.why='Three patrol cones. The gust lifts the sheet into cover.';state.hidden=true;
  }
  if(mode==='lure'){
@@ -109,10 +109,10 @@ function stage(mode){
  }
  if(mode==='boss'){
   Object.assign(state.player,{x:260,y:540,crouch:false,dir:1});state.loot.forEach(l=>l.taken=true);state.roofScore=750;state.campaign.score=21340;state.campaign.cleared.fill(true);
-  Object.assign(state.guards[0],{x:470,y:540,dir:-1,suspicion:.18,mode:'patrol'});
-  Object.assign(state.guards[1],{x:965,y:500,dir:-1,suspicion:.12,mode:'patrol'});
-  state.guards.push({...state.guards[0],kind:'lantern',x:635,y:540,dir:-1,a:600,b:690,suspicion:.16,mode:'patrol'});
-  state.guards.push({...state.guards[0],kind:'hound',x:785,y:500,dir:-1,a:735,b:820,suspicion:.12,mode:'patrol'});
+  Object.assign(state.guards[0],{x:420,y:540,dir:-1,suspicion:.18,mode:'patrol'});
+  Object.assign(state.guards[1],{x:840,y:500,dir:-1,suspicion:.12,mode:'patrol'});
+  state.guards.push({...state.guards[0],kind:'lantern',x:565,y:540,dir:-1,a:530,b:610,suspicion:.16,mode:'patrol'});
+  state.guards.push({...state.guards[0],kind:'hound',x:700,y:500,dir:-1,a:670,b:735,suspicion:.12,mode:'patrol'});
   state.eye=.08;state.ghost=true;state.windOffset=8;state.wind=windState(state.time,state.windOffset);state.why='The Bell-captain guards the last window at daybreak.';
  }
  if(mode==='ledger'){

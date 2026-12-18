@@ -15,12 +15,17 @@ const limits = {
 };
 
 function packageEntry() {
-  if (outputRoot === resolve(entryRoot)) throw new Error('Output must differ from the entry directory.');
+  if (outputRoot === resolve(entryRoot)) {
+    throw new Error('Output must differ from the entry directory.');
+  }
+
   mkdirSync(outputRoot, { recursive: true });
   for (const directory of payload) {
     cpSync(join(entryRoot, directory), join(outputRoot, directory), { recursive: true });
   }
-  writeFileSync(join(outputRoot, 'dossier.json'), buildDossier(outputRoot, limits), { mode: 0o644 });
+
+  const dossier = buildDossier(outputRoot, limits);
+  writeFileSync(join(outputRoot, 'dossier.json'), dossier, { mode: 0o644 });
 }
 
 packageEntry();

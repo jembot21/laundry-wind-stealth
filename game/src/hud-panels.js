@@ -5,7 +5,8 @@ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function eyeIcon(c,x,y,color,scale=1){const w=15*scale,h=15*scale;c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x,y-h,x+w,y);c.quadraticCurveTo(x,y+h,x-w,y);c.strokeStyle=color;c.lineWidth=2.5;c.stroke();circle(c,x,y,5.5*scale,color);}
 function top(c,s){
  box(c,0,0,1280,112,C.deep);bellIcon(c,27,24,.48);txt(c,'LAUNDRY WIND',48,34,23,C.cream,'serif');
- txt(c,'ROOF '+String(s.index+1).padStart(2,'0')+' / 12',293,23,15,C.teal,'bold');txt(c,s.level.name,293,42,16,C.cream,'serif');
+ const roofX=s.shot==='boss'?270:293;
+ txt(c,'ROOF '+String(s.index+1).padStart(2,'0')+' / 12',roofX,23,s.shot==='boss'?30:15,C.teal,'bold');txt(c,s.level.name,roofX,42,16,C.cream,'serif');
  txt(c,'BELLS '+s.loot.filter(l=>l.taken).length+'/'+s.loot.length,480,28,16,C.gold,'bold');txt(c,'SCORE '+String(s.campaign.score+s.roofScore).padStart(5,'0'),610,28,16,C.cream,'mono');
  const color=s.eye>.65?C.red:s.eye>.23?C.gold:C.teal;eyeIcon(c,818,24,color,1.3);box(c,844,13,174,21,'#07191f',9,'#3f595c');box(c,847,16,168*Math.max(.02,s.eye),15,color,7);txt(c,Math.round(s.eye*100)+'%',1027,31,20,color,'bold');
  txt(c,(s.wind.gusting?'GUST ':'CALM ')+(s.wind.gusting?s.wind.remaining.toFixed(1):s.wind.next.toFixed(1))+'s',1082,29,17,C.teal,'bold');txt(c,'LIVES '+s.campaign.lives,1180,29,15,C.gold,'bold');txt(c,s.shot==='ledger'?'GHOST +750':s.ghost?'GHOST INTACT':'TRACE LEFT',1255,48,13,s.ghost?C.teal:C.red,'bold','right');
@@ -74,12 +75,11 @@ function stagedPanels(c,s){
  const nodes=[['ENTRY',36],['SHEETS',145],['BELL',270],['EXIT',371]];
  for(const [label,x] of nodes){if(label===active)box(c,x-7,121,label==='SHEETS'?92:label==='ENTRY'?75:label==='BELL'?63:58,24,'#1b756fdd',4);txt(c,label,x,139,19,label===active?C.cream:C.teal,'bold');}
  txt(c,'→',115,139,19,C.gold,'bold');txt(c,'→',242,139,19,C.gold,'bold');txt(c,'→',344,139,19,C.gold,'bold');
- box(c,22,154,470,50,'#081b28e6',5,'#486b6d');txt(c,'WAIT GUST = HIDDEN',39,176,18,C.cream,'bold');txt(c,'DASH EXPOSED = METER RISES',39,197,18,C.gold,'bold');
- box(c,930,116,330,50,'#081b28e6',5,'#486b6d');txt(c,'PATROLS REPEAT · WAIT FOR THE GAP',946,147,16,C.cream,'bold');
+ box(c,22,154,470,34,'#081b28e6',5,'#486b6d');txt(c,'GUST: HIDDEN   ·   CALM: EXPOSED',39,177,17,C.cream,'bold');
 }
 function ledgerGrid(c){
- const x=24,y=148,cell=205,tileH=82;
- box(c,24,116,1232,28,'#102f38f0',4,'#a4b799');txt(c,'12 ROOFTOPS · 5 GUARD KINDS · 4 GADGETS',640,137,20,C.gold,'bold','center');
+ const x=24,y=155,cell=205,tileH=82;
+ box(c,24,116,1232,34,'#102f38f0',4,'#a4b799');txt(c,'12 ROOFTOPS · 5 GUARD KINDS · 4 GADGETS',640,141,26,C.gold,'bold','center');
  for(let i=0;i<12;i++){
   const col=i%6,row=Math.floor(i/6),xx=x+col*cell,yy=y+row*88,boss=(i+1)%4===0;
   box(c,xx+2,yy,cell-7,tileH,i===11?'#35685f':'#244b46',6,i===11?'#b7e5bb':'#5f6c67');
@@ -96,7 +96,7 @@ export function drawHUD(c,s){
  if(s.shot==='ledger'){
   box(c,42,350,428,103,'#122d36f2',7,'#a4b799');
   txt(c,'CAMPAIGN LEDGER · ALL ROOFS CLEAR',64,378,17,C.teal,'bold');
-  txt(c,'GHOST +750',64,417,34,C.cream,'bold');
+  txt(c,'GHOST +750',64,417,40,C.cream,'bold');
   txt(c,'SCORE  '+(s.campaign.score+s.roofScore),64,444,22,C.gold,'mono');
   ledgerGrid(c);
  }
@@ -104,7 +104,7 @@ export function drawHUD(c,s){
   box(c,520,154,424,102,'#122d36f2',7,'#e39b81');
   txt(c,'88%',542,207,45,C.red,'bold');
   txt(c,'EYE · RECOVERING',660,193,20,C.cream,'bold');
-  txt(c,'LOS BROKEN — METER FALLING',542,238,20,C.teal,'bold');
+  txt(c,'LOS BROKEN',542,240,26,C.teal,'bold');
  }
  if(s.phase==='start')start(c,s);if(s.phase==='clear')clear(c,s);if(s.phase==='map')map(c,s);if(s.phase==='pause')pause(c,s);if(s.phase==='caught')caught(c,s);if(s.phase==='win')win(c,s);
 }
