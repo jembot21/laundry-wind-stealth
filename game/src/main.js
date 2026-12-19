@@ -89,8 +89,8 @@ function stage(mode){
    lines:[{x:150,y:292,w:108,len:224,color:'#e5cfac'},{x:455,y:278,w:126,len:246,color:'#d8b6a4'}]};
   Object.assign(state.player,{x:520,y:530,crouch:true,dir:1});state.loot[0].taken=true;Object.assign(state.loot[1],{x:640,y:469});state.roofScore=250;
   Object.assign(state.guards[0],{x:425,y:530,dir:-1,suspicion:.12,mode:'patrol'});
-  Object.assign(state.guards[1],{x:748,y:530,dir:-1,suspicion:.08,mode:'patrol'});
-  state.guards.push({...state.guards[0],kind:'lantern',x:930,y:530,dir:-1,a:900,b:960,suspicion:.1,mode:'patrol'});
+  Object.assign(state.guards[1],{x:690,y:530,dir:-1,suspicion:.08,mode:'patrol'});
+  state.guards.push({...state.guards[0],kind:'lantern',x:835,y:530,dir:-1,a:810,b:870,suspicion:.1,mode:'patrol'});
   state.eye=.12;state.camera=0;state.why='Three patrol cones. The gust lifts the sheet into cover.';state.hidden=true;
  }
  if(mode==='lure'){

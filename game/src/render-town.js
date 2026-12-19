@@ -189,7 +189,8 @@ function exit(c,state){
  const glow=c.createRadialGradient(x,y-45,3,x,y-45,100);glow.addColorStop(0,'#a8f5c750');glow.addColorStop(1,'#86f4c500');c.fillStyle=glow;c.fillRect(x-100,y-145,200,200);
  box(c,x-33,y-92,66,94,'#385f59',5,'#e6d5a3');box(c,x-25,y-84,50,84,'#e7e0a8',3);box(c,x-20,y-79,40,74,'#326f65',2);
  stroke(c,[[x,y-77],[x,y-6]],'#d9d5a0',3);stroke(c,[[x-19,y-42],[x+19,y-42]],'#d9d5a0',3);circle(c,x+12,y-24,3,'#ffe8a2');
- box(c,x-35,y-120,70,25,'#20483fe8',3,'#a6dcb5');txt(c,'EXIT',x,y-101,19,'#e5ffd4','bold','center');
+ const exitSize=state.shot==='boss'?28:19;
+ box(c,x-39,y-124,78,29,'#20483fe8',3,'#a6dcb5');txt(c,'EXIT',x,y-102,exitSize,'#e5ffd4','bold','center');
  if(ready)txt(c,'E · OPEN',x,y+25,14,'#c9ffe1','bold','center');
 }
 function loot(c,state){
@@ -237,6 +238,8 @@ export function renderTown(c,state){
    const cx=g.x>r.x+r.w?r.x+r.w:r.x,cy=Math.max(r.y+18,Math.min(r.y+r.h-18,g.y-65));
    poly(c,[[cx,cy-12],[cx+(g.x>cx?34:-34),cy-28],[cx+(g.x>cx?44:-44),cy+28],[cx,cy+12]],'#09172488','#091724bb',2);
    circle(c,cx,cy,10,'#fff2c8','#ff6f39');poly(c,[[cx+(g.x>cx?-17:17),cy-5],[cx,cy],[cx+(g.x>cx?-17:17),cy+5]],'#ff6f39');
+  }
+  for(const l of state.level.lines){
    box(c,l.x-12,l.y+4,170,25,'#153f41ed',4);txt(c,'SHEET CUTS THE CONE',l.x-3,l.y+22,13,'#b7ffdf','bold');
   }
  }
@@ -258,6 +261,6 @@ export function renderTown(c,state){
  }
  if(state.level.district===2&&state.shot!=='boss'){c.save();c.globalAlpha=.22;for(let i=0;i<95;i++){const x=state.camera+(i*83+state.time*27)%1000,y=180+(i*71+state.time*240)%430;stroke(c,[[x,y],[x-4,y+15]],'#d3e7e4',1);}c.restore();}
  if(state.shot!=='cover'&&state.camera>2)txt(c,'← ROOFTOPS BEHIND',state.camera+20,598,13,'#efd8b5');
- if(state.shot!=='cover'&&state.level.width-state.camera>985)txt(c,'ROUTE CONTINUES →',state.camera+963,598,13,'#efd8b5','bold','right');
+ if(state.shot!=='cover'&&state.shot!=='boss'&&state.level.width-state.camera>985)txt(c,'ROUTE CONTINUES →',state.camera+963,598,13,'#efd8b5','bold','right');
  c.restore();
 }

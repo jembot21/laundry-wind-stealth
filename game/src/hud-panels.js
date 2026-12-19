@@ -79,7 +79,7 @@ function stagedPanels(c,s){
 }
 function ledgerGrid(c){
  const x=24,y=155,cell=205,tileH=82;
- box(c,24,116,1232,34,'#102f38f0',4,'#a4b799');txt(c,'12 ROOFTOPS · 5 GUARD KINDS · 4 GADGETS',640,141,26,C.gold,'bold','center');
+ box(c,24,116,1232,34,'#102f38f0',4,'#a4b799');txt(c,'12 ROOFTOPS · 5 GUARD KINDS · 4 GADGETS',640,141,29,C.gold,'bold','center');
  for(let i=0;i<12;i++){
   const col=i%6,row=Math.floor(i/6),xx=x+col*cell,yy=y+row*88,boss=(i+1)%4===0;
   box(c,xx+2,yy,cell-7,tileH,i===11?'#35685f':'#244b46',6,i===11?'#b7e5bb':'#5f6c67');
@@ -104,7 +104,7 @@ export function drawHUD(c,s){
   box(c,520,154,424,102,'#122d36f2',7,'#e39b81');
   txt(c,'88%',542,207,45,C.red,'bold');
   txt(c,'EYE · RECOVERING',660,193,20,C.cream,'bold');
-  txt(c,'LOS BROKEN',542,240,26,C.teal,'bold');
+  txt(c,'LOS BROKEN',542,240,34,C.teal,'bold');
  }
  if(s.phase==='start')start(c,s);if(s.phase==='clear')clear(c,s);if(s.phase==='map')map(c,s);if(s.phase==='pause')pause(c,s);if(s.phase==='caught')caught(c,s);if(s.phase==='win')win(c,s);
 }
